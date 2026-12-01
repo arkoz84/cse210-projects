@@ -4,30 +4,14 @@ class Program
 {
     static void Main(string[] args)
     {
-        //Activity activity = new Activity("Breathing Activity","This activity will help you relax by breathing in and out slowly.");
-        //activity.DisplayStartingMessage();
-        //Console.WriteLine($"You selected {activity.GetDuration()} seconds.");
+        
+        // EXCEEDDING EXPECTATIONS: I created a new activity and a counter
 
-        //Console.WriteLine("Testing the countdown:");
-        //activity.ShowCountDown(5);
-        //activity.DisplayEndingMessage();
+        int breathingCount = 0;
+        int reflectingCount = 0;
+        int listingCount = 0;
+        int groundingCount = 0;
 
-        //BreathingActivity activity = new BreathingActivity();
-        //activity.Run();
-
-        //Activity activity = new Activity("Spinner Test","Testing the waiting animation.");
-        //Console.Write("Thinking... ");
-        //activity.ShowSpinner(5);
-        //Console.WriteLine("Finished!");
-
-        //ReflectingActivity activity = new ReflectingActivity();
-        //activity.Run();
-
-        //ListingActivity activity = new ListingActivity();
-        //activity.Run();
-
-        // EXCEEDDING EXPECTATIONS: I am doing a menu for the user to select which activity they want to do. The menu will loop until the user selects the option to quit.
-      
         while (true)
         {
             Console.Clear();
@@ -38,21 +22,21 @@ class Program
             Console.WriteLine("+--------------------------------------+");
             Console.ResetColor();
 
-            Console.WriteLine("|                                      |");
             Console.WriteLine("|  1. Breathing activity               |");
             Console.WriteLine("|  2. Reflecting activity              |");
             Console.WriteLine("|  3. Listing activity                 |");
-            Console.WriteLine("|  4. Quit                             |");
-            Console.WriteLine("|                                      |");
+            Console.WriteLine("|  4. Grounding activity               |");
+            Console.WriteLine("|  5. View activity log                |");
+            Console.WriteLine("|  6. Quit                             |");
 
             Console.ForegroundColor = ConsoleColor.Cyan;
             Console.WriteLine("+--------------------------------------+");
             Console.ResetColor();
 
-            Console.Write("Select an option (1-4): ");
+            Console.Write("Select an option (1-6): ");
             string choice = Console.ReadLine();
 
-            if (choice == null || choice == "4")
+            if (choice == null || choice == "6")
             {
                 return;
             }
@@ -61,20 +45,48 @@ class Program
             {
                 BreathingActivity activity = new BreathingActivity();
                 activity.Run();
+                breathingCount++;
             }
             else if (choice == "2")
             {
                 ReflectingActivity activity = new ReflectingActivity();
                 activity.Run();
+                reflectingCount++;
             }
             else if (choice == "3")
             {
                 ListingActivity activity = new ListingActivity();
                 activity.Run();
+                listingCount++;
+            }
+            else if (choice == "4")
+            {
+                GroundingActivity activity = new GroundingActivity();
+                activity.Run();
+                groundingCount++;
+            }
+            else if (choice == "5")
+            {
+                Console.Clear();
+                Console.WriteLine("Activity log for this session");
+                Console.WriteLine();
+                Console.WriteLine($"Breathing:  {breathingCount}");
+                Console.WriteLine($"Reflecting: {reflectingCount}");
+                Console.WriteLine($"Listing:    {listingCount}");
+                Console.WriteLine($"Grounding:  {groundingCount}");
+
+                int total = breathingCount + reflectingCount
+                    + listingCount + groundingCount;
+
+                Console.WriteLine();
+                Console.WriteLine($"Total activities completed: {total}");
+                Console.WriteLine();
+                Console.WriteLine("Press Enter to return to the menu.");
+                Console.ReadLine();
             }
             else
             {
-                Console.WriteLine("Please enter a number from 1 to 4.");
+                Console.WriteLine("Please select a number from 1 to 6.");
                 Console.WriteLine("Press Enter to return to the menu.");
                 Console.ReadLine();
             }
