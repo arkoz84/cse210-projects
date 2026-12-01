@@ -30,14 +30,24 @@ class Program
         {
             Console.Clear();
             
-            Console.WriteLine();
-            Console.WriteLine("Menu Options:");
-            Console.WriteLine("1. Start breathing activity");
-            Console.WriteLine("2. Start reflecting activity");
-            Console.WriteLine("3. Start listing activity");
-            Console.WriteLine("4. Quit");
-            Console.Write("Select a choice from the menu: ");
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("+--------------------------------------+");
+            Console.WriteLine("|           MINDFULNESS MENU           |");
+            Console.WriteLine("+--------------------------------------+");
+            Console.ResetColor();
 
+            Console.WriteLine("|                                      |");
+            Console.WriteLine("|  1. Breathing activity               |");
+            Console.WriteLine("|  2. Reflecting activity              |");
+            Console.WriteLine("|  3. Listing activity                 |");
+            Console.WriteLine("|  4. Quit                             |");
+            Console.WriteLine("|                                      |");
+
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine("+--------------------------------------+");
+            Console.ResetColor();
+
+            Console.Write("Select an option (1-4): ");
             string choice = Console.ReadLine();
 
             if (choice == null || choice == "4")
