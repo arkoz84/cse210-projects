@@ -26,6 +26,8 @@ class Program
         //ListingActivity activity = new ListingActivity();
         //activity.Run();
 
+        // EXCEEDDING EXPECTATIONS: I am doing a menu for the user to select which activity they want to do. The menu will loop until the user selects the option to quit.
+      
         while (true)
         {
             Console.Clear();
