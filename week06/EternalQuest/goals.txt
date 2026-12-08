@@ -1,0 +1,3 @@
+1000
+SimpleGoal:Run a marathon|Finish the race|1000|True
+SimpleGoal:Climb the Huascaran|Climb the Huascarab which is the biggest in Peru|3000|False

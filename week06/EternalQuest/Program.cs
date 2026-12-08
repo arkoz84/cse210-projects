@@ -1,9 +1,13 @@
 using System;
-
+// Exceeds requirements with 13 ranks inspired by GunBound.
+// Players start as Little Chick and advance every 500 points,
+// reaching Silver Dragon at 6000 points.
 class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello World! This is the EternalQuest Project.");
+
+        GoalManager manager = new GoalManager();
+        manager.Start();
     }
 }
